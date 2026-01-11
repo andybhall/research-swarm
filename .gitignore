@@ -1,0 +1,22 @@
+# Outputs (large, regenerable)
+swarm_output/
+swarm_test/
+
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
