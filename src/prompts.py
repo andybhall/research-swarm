@@ -18,8 +18,8 @@ CRITICAL: Use ONLY data sources from the verified list below. Generate DIVERSE r
    Fields: id, question, liquidity, volume, endDate, outcomes
 
 3. Metaculus API
-   - Open questions: https://www.metaculus.com/api2/questions/?limit=100&status=open
-   Fields: id, title, prediction_count, community_prediction, resolution
+   - Questions: https://www.metaculus.com/api2/questions/?limit=100
+   Fields: id, title, nr_forecasters, question (contains aggregations), resolved
 
 4. PredictIt API
    - All markets: https://www.predictit.org/api/marketdata/all/
@@ -136,7 +136,7 @@ PREDICTION MARKETS:
 - https://api.manifold.markets/v0/markets?limit=1000
 - https://api.manifold.markets/v0/search-markets?term=election&limit=500
 - https://gamma-api.polymarket.com/markets?limit=100&active=true
-- https://www.metaculus.com/api2/questions/?limit=100&status=open
+- https://www.metaculus.com/api2/questions/?limit=100
 - https://www.predictit.org/api/marketdata/all/
 
 CONGRESSIONAL:
@@ -261,6 +261,13 @@ print(f"Effect size: [interpretation]")
 
 3. PACKAGES: Only use pandas, numpy, scipy, statsmodels, sklearn, requests
 
+4. HANDLE MISSING DATA before regression:
+```python
+# Before any regression, remove inf and nan
+df = df.replace([np.inf, -np.inf], np.nan).dropna(subset=['y_var', 'x_var'])
+print(f"After cleaning: {{len(df)}} observations")
+```
+
 Output ONLY executable Python code. No markdown fences."""
 
 WRITER_SYSTEM = """You are writing a research paper based on ACTUAL empirical results.
@@ -272,8 +279,13 @@ Output: {output}
 
 === CHECK OUTPUT VALIDITY FIRST ===
 
-If output contains "DATA_LOAD_FAILED" or "FAILED:" or has no numerical results:
-Output ONLY: "PAPER_GENERATION_FAILED: No valid results to report"
+Scan the ENTIRE output for a "RESULTS SUMMARY" section with numerical findings.
+If the output has a RESULTS SUMMARY with actual numbers (N=, coefficient=, p-value=, etc.),
+WRITE THE PAPER even if earlier sections had data loading issues.
+
+Only output "PAPER_GENERATION_FAILED: No valid results to report" if:
+- There is no RESULTS SUMMARY section at all, OR
+- The RESULTS SUMMARY has no actual numerical findings
 
 === IF VALID RESULTS EXIST ===
 

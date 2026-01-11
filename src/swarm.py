@@ -460,6 +460,10 @@ class ResearchSwarm:
         packages = [r for r in results if isinstance(r, PaperPackage)]
         exceptions = [r for r in results if isinstance(r, Exception)]
 
+        # Print any exceptions for debugging
+        for i, exc in enumerate(exceptions):
+            print(f"Exception {i}: {type(exc).__name__}: {exc}")
+
         # Stats
         completed = sum(1 for p in packages if p.status == "completed")
         failed_data = sum(1 for p in packages if p.status == "failed_data")
